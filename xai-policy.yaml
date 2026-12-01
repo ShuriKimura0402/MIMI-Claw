@@ -1,0 +1,27 @@
+preset:
+  name: xai-tts
+  description: "xAI TTS and API access"
+
+network_policies:
+  xai_api:
+    name: xai_api
+    endpoints:
+      - host: api.x.ai
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: POST
+              path: /v1/tts
+          - allow:
+              method: POST
+              path: /v1/tts/**
+          - allow:
+              method: GET
+              path: /v1/models
+    binaries:
+      - path: /usr/local/bin/node
+      - path: /usr/bin/node
+      - path: /usr/bin/python3
+      - path: /usr/bin/curl
